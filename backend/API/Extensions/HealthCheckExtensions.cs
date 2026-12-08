@@ -18,12 +18,20 @@ public static class HealthCheckExtensions
         endpoints.MapHealthChecks("/health/live", new HealthCheckOptions
         {
             Predicate = r => r.Tags.Contains("live")
-        });
+        }).AllowAnonymous();
 
         endpoints.MapHealthChecks("/health/ready", new HealthCheckOptions
         {
-            Predicate = r => r.Tags.Contains("ready")
-        });
+            Predicate = r => r.Tags.Contains("ready"),
+            ResponseWriter = async (context, report) =>
+            {
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    status = report.Status.ToString()
+                });
+            }
+        }).AllowAnonymous();
 
         endpoints.MapHealthChecks("/health/details", new HealthCheckOptions
         {
@@ -43,7 +51,7 @@ public static class HealthCheckExtensions
 
                 await context.Response.WriteAsJsonAsync(result);
             }
-        });
+        }).RequireAuthorization("AdminOnly");
 
         return endpoints;
     }
