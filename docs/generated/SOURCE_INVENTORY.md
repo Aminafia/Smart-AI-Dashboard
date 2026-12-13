@@ -5,7 +5,7 @@ This file is generated from the non-ignored Git working tree so newly added sour
 It is a discovery index, not a substitute for reading source code. Regenerate with
 `python scripts/check_architecture_docs.py --write` and verify with `python scripts/check_architecture_docs.py --check`.
 
-Files indexed: **398**
+Files indexed: **400**
 
 ## Root files and configuration
 
@@ -139,6 +139,7 @@ Files indexed: **398**
 - `backend/Infrastructure/AI/Providers/GeminiProvider.cs`
 - `backend/Infrastructure/AI/Providers/OpenAIProvider.cs`
 - `backend/Infrastructure/Auth/JwtSettings.cs`
+- `backend/Infrastructure/Auth/JwtSettingsValidator.cs`
 - `backend/Infrastructure/Auth/JwtTokenService.cs`
 - `backend/Infrastructure/BackgroundServices/AIWorker.cs`
 - `backend/Infrastructure/Data/AppDbContext.cs`
@@ -187,6 +188,7 @@ Files indexed: **398**
 - `backend/Tests/Application.Tests/Features/AI/SummarizeCommandHandlerTests.cs`
 - `backend/Tests/Application.Tests/Features/AI/SummarizeCommandValidatorTests.cs`
 - `backend/Tests/Application.Tests/Features/AI/SummarizeDocumentCommandHandlerTests.cs`
+- `backend/Tests/Application.Tests/Features/Auth/JwtConfigurationValidationTests.cs`
 - `backend/Tests/Application.Tests/Features/Auth/LoginCommandHandlerTests.cs`
 - `backend/Tests/Application.Tests/Features/Auth/LoginCommandValidatorTests.cs`
 - `backend/Tests/Application.Tests/Features/Documents/DeleteDocumentCommandHandlerTests.cs`
