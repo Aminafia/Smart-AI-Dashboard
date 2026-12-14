@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+
+echo "Running pre-commit architecture documentation generation..."
+
+python scripts/check_architecture_docs.py --write --staged
+
+echo "Staging updated architecture documentation..."
+
+git add -- \
+    docs/generated/SOURCE_INVENTORY.md \
+    docs/generated/DOTNET_PROJECT_DEPENDENCIES.md
+
+echo "Architecture documentation updated successfully."
