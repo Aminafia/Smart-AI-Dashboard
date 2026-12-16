@@ -39,7 +39,7 @@ Read the architecture blueprint first for the overall system map, then use the w
 
 ## Architecture documentation maintenance
 
-The repository includes a lightweight Python-standard-library checker and a GitHub Actions workflow. The generated source inventory and .NET project dependency diagram are derived from the working tree and project references; the workflow checks that generated files are current and that documented source paths still exist.
+The repository includes a lightweight Python-standard-library checker and a GitHub Actions workflow. The generated source inventory and .NET project dependency diagram are derived from repository files. Manual generation and CI validation use the working tree, while pre-commit generation uses staged Git content to ensure generated documentation matches the commit being created.
 
 After adding/removing source files or changing .NET project references, run:
 
@@ -50,6 +50,17 @@ python scripts/check_architecture_docs.py --check
 
 Review the generated-file diff before committing. Sequence diagrams in the UML handbook remain human-reviewed because business semantics, retries, ownership checks and failure branches cannot be inferred reliably from project references alone.
 
+### Enable the pre-commit hook
+
+The repository includes a pre-commit hook that regenerates architecture documentation from staged files before a commit.
+
+After cloning the repository, enable the repository-managed hooks once:
+
+```powershell
+git config --local core.hooksPath .githooks
+
+```
+
 ## Prerequisites
 
 Install and prepare:
@@ -59,6 +70,7 @@ Install and prepare:
 - PostgreSQL
 - Redis
 - A Google Gemini API key for AI provider requests
+- Python 3.12
 
 Create a local PostgreSQL database and ensure PostgreSQL and Redis are running before starting the API.
 
