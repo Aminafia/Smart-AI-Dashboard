@@ -5,7 +5,7 @@ This file is generated from Git's file list. Manual generation includes tracked 
 It is a discovery index, not a substitute for reading source code. Regenerate with
 `python scripts/check_architecture_docs.py --write` and verify with `python scripts/check_architecture_docs.py --check`.
 
-Files indexed: **402**
+Files indexed: **403**
 
 ## Root files and configuration
 
@@ -190,6 +190,7 @@ Files indexed: **402**
 - `backend/Tests/Application.Tests/Features/AI/SummarizeCommandHandlerTests.cs`
 - `backend/Tests/Application.Tests/Features/AI/SummarizeCommandValidatorTests.cs`
 - `backend/Tests/Application.Tests/Features/AI/SummarizeDocumentCommandHandlerTests.cs`
+- `backend/Tests/Application.Tests/Features/Auth/JwtAuthenticationIntegrationTests.cs`
 - `backend/Tests/Application.Tests/Features/Auth/JwtConfigurationValidationTests.cs`
 - `backend/Tests/Application.Tests/Features/Auth/LoginCommandHandlerTests.cs`
 - `backend/Tests/Application.Tests/Features/Auth/LoginCommandValidatorTests.cs`
